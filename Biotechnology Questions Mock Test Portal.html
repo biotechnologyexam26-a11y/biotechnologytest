@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biotechnology Questions — Online Mock Test Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button onclick="navigateHome()" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-700 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0">
+          <!-- Custom SVG DNA Logo -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 15c6.667-6 13.333 0 20-6" />
+            <path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993" />
+            <path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993" />
+            <path d="m17 6-2.5-2.5" />
+            <path d="m14 8-1-1" />
+            <path d="m7 18 2.5 2.5" />
+            <path d="m3.5 14.5.5.5" />
+            <path d="m20 9 .5.5" />
+            <path d="m6.5 12.5 1 1" />
+            <path d="m16.5 10.5 1 1" />
+            <path d="m10 16 1.5 1.5" />
+          </svg>
+        </div>
+        <div>
+          <span id="nav-channel-name" class="block font-extrabold text-slate-900 text-base sm:text-lg leading-tight tracking-tight">
+            Biotechnology Questions
+          </span>
+          <span class="block text-[11px] font-medium text-teal-700">CSIR-NET • GATE • DBT-BET • IIT-JAM</span>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="backend-badge" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+          <span id="backend-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span id="backend-text">Demo Mode</span>
+        </div>
+
+        <a id="nav-whatsapp-link" href="https://whatsapp.com/channel/0029VbCHlR8BfxoBrmJnjj29" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span class="hidden md:inline">WhatsApp Channel</span>
+        </a>
+
+        <button onclick="openAdminAuthModal()"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-xs transition">
+          <i class="fa-solid fa-shield-halved text-teal-400"></i>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- VIEW 1: HOME & CATALOG -->
+    <section id="view-home" class="space-y-8">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-teal-950 to-emerald-950 text-white p-6 sm:p-10 shadow-lg border border-teal-900/60">
+        <div class="relative z-10 max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-200 text-xs font-semibold">
+            <i class="fa-solid fa-flask-vial"></i>
+            <span id="hero-tagline">Official Online Mock Test & Practice Portal</span>
+          </div>
+          <h1 id="hero-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Biotechnology Questions
+          </h1>
+          <p id="hero-intro" class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            Practice exam-standard MCQ, MSQ, and NAT mock tests for CSIR-NET Life Sciences, GATE Biotechnology, DBT-BET & IIT-JAM. Enter the Access Code shared on our WhatsApp Channel to unlock restricted tests and view instant explanations.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <a id="hero-whatsapp-btn" href="https://whatsapp.com/channel/0029VbCHlR8BfxoBrmJnjj29" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-md transition">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span>Join WhatsApp Channel for Access Codes</span>
+            </a>
+            <a id="hero-email-btn" href="mailto:biotechnologyexam26@gmail.com"
+               class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 font-semibold text-sm transition">
+              <i class="fa-regular fa-envelope"></i>
+              <span id="hero-email-text">biotechnologyexam26@gmail.com</span>
+            </a>
+          </div>
+        </div>
+        <div class="hidden lg:flex items-center justify-center absolute right-10 top-1/2 -translate-y-1/2 w-44 h-44 rounded-full bg-teal-500/10 border border-teal-400/20 text-teal-300/30 pointer-events-none">
+          <i class="fa-solid fa-dna text-8xl"></i>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <button id="tab-home-all" onclick="setHomeTab('all')" class="px-4 py-2 rounded-xl text-sm font-bold bg-teal-700 text-white shadow-xs transition">All</button>
+          <button id="tab-home-series" onclick="setHomeTab('series')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-200/70 transition">Test Series</button>
+          <button id="tab-home-individual" onclick="setHomeTab('individual')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-200/70 transition">Individual Tests</button>
+        </div>
+        <button onclick="refreshCatalog()" class="text-xs font-bold text-teal-700 hover:underline">
+          <i class="fa-solid fa-rotate mr-1"></i> Refresh Tests
+        </button>
+      </div>
+
+      <!-- Test Series Section -->
+      <div id="section-test-series" class="space-y-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-layer-group text-teal-600"></i>
+            <span>Available Test Series</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500">Unlock a series once with its Access Code to attempt all included mock tests.</p>
+        </div>
+        <div id="series-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+      </div>
+
+      <!-- Individual Tests Section -->
+      <div id="section-individual-tests" class="space-y-4 pt-2">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-file-pen text-emerald-600"></i>
+            <span>Individual Mock Tests</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500">Topic-wise rapid tests and open diagnostic practice papers.</p>
+        </div>
+        <div id="individual-tests-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ACTIVE EXAM RUNNER -->
+    <section id="view-exam" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span id="exam-series-badge" class="hidden text-[11px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-md mb-1 inline-block"></span>
+          <h2 id="exam-title" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">Mock Test</h2>
+          <p id="exam-progress-text" class="text-xs text-slate-500 font-medium">Question 1 of 1</p>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div id="exam-timer-box" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 text-white font-mono-code text-sm sm:text-base font-bold">
+            <i class="fa-regular fa-clock text-teal-400"></i>
+            <span id="exam-timer-display">15:00</span>
+          </div>
+          <button onclick="toggleMobilePalette()" class="lg:hidden px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-slate-700 text-xs font-bold">
+            <i class="fa-solid fa-grip"></i> Map
+          </button>
+          <button onclick="openSubmitConfirmModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">
+            Submit
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-8 bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-xs space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span id="q-number-badge" class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">Q1</span>
+              <span id="q-type-badge" class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold">MCQ</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-semibold">
+              <span id="q-pos-marks" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700">+4 Marks</span>
+              <span id="q-neg-marks" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700">-1 Negative</span>
+            </div>
+          </div>
+
+          <div id="q-stem-text" class="text-slate-900 text-base sm:text-lg font-medium leading-relaxed whitespace-pre-line"></div>
+          <div id="q-options-container" class="space-y-3"></div>
+
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button onclick="clearCurrentResponse()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs sm:text-sm font-semibold">
+                Clear
+              </button>
+              <button id="btn-mark-review" onclick="toggleMarkReview()" class="px-3.5 py-2.5 rounded-xl border border-amber-200 bg-amber-50 text-amber-800 text-xs sm:text-sm font-semibold">
+                <i class="fa-regular fa-flag mr-1"></i> Review
+              </button>
+            </div>
+            <div class="flex items-center gap-2 ml-auto">
+              <button id="btn-prev-q" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold disabled:opacity-40">
+                <i class="fa-solid fa-arrow-left mr-1"></i> Prev
+              </button>
+              <button id="btn-next-q" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold">
+                Next <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <aside id="exam-palette-sidebar" class="hidden lg:block lg:col-span-4 bg-white rounded-3xl p-5 border border-slate-200 shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-slate-900 text-sm">Question Palette</h3>
+            <button onclick="toggleMobilePalette()" class="lg:hidden text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-[11px] font-medium text-slate-600 bg-slate-50 p-3 rounded-2xl border border-slate-100">
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-emerald-600 inline-block"></span> Answered</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-slate-200 inline-block"></span> Unanswered</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-amber-500 inline-block"></span> Review</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm ring-2 ring-teal-600 bg-white inline-block"></span> Current</div>
+          </div>
+          <div id="question-palette-grid" class="grid grid-cols-5 gap-2"></div>
+          <button onclick="openSubmitConfirmModal()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">
+            Finish & Submit
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULT & EXPLANATIONS -->
+    <section id="view-result" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold mb-2">
+              <i class="fa-solid fa-circle-check"></i> Instant Scorecard (Not Saved)
+            </span>
+            <h2 id="res-test-title" class="text-xl sm:text-2xl font-extrabold text-slate-900">Result</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="retakeCurrentTest()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-800 text-xs sm:text-sm font-bold">
+              <i class="fa-solid fa-rotate-right mr-1.5"></i> Retake
+            </button>
+            <button onclick="navigateHome()" class="px-5 py-2.5 rounded-xl bg-teal-700 text-white text-xs sm:text-sm font-bold">
+              <i class="fa-solid fa-house mr-1.5"></i> Home
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
+          <div class="col-span-2 sm:col-span-1 rounded-2xl bg-gradient-to-br from-teal-700 to-emerald-800 text-white p-4">
+            <span class="text-xs font-semibold text-teal-100 uppercase">Marks</span>
+            <div class="text-2xl sm:text-3xl font-extrabold mt-1">
+              <span id="res-score">0</span><span id="res-max-score" class="text-base font-medium text-teal-200">/0</span>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <span class="text-xs font-semibold text-slate-500 uppercase">Percentage</span>
+            <div id="res-percentage" class="text-2xl font-extrabold text-slate-900 mt-1">0%</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <span class="text-xs font-semibold text-emerald-700 uppercase">Correct</span>
+            <div id="res-correct" class="text-2xl font-extrabold text-emerald-800 mt-1">0</div>
+          </div>
+          <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4">
+            <span class="text-xs font-semibold text-rose-700 uppercase">Incorrect</span>
+            <div id="res-incorrect" class="text-2xl font-extrabold text-rose-800 mt-1">0</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <span class="text-xs font-semibold text-slate-500 uppercase">Unattempted</span>
+            <div id="res-unattempted" class="text-2xl font-extrabold text-slate-700 mt-1">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="res-solutions-list" class="space-y-4"></div>
+    </section>
+
+    <!-- VIEW 4: ADMIN DASHBOARD -->
+    <section id="view-admin" class="hidden space-y-6">
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-7 flex flex-wrap items-center justify-between gap-4 shadow-md">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-500/20 text-teal-300 text-xs font-bold mb-1.5">
+            <i class="fa-solid fa-lock"></i> Apps Script Authenticated Admin
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold">Admin Dashboard</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Manage Series, Tests, Access Codes, Questions, Settings & Google Sheets backend.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openSetupDrawer()" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-bold transition">
+            <i class="fa-solid fa-table mr-1.5"></i> Sheets & Code.gs Setup
+          </button>
+          <button onclick="logoutAdmin()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition">
+            Sign Out
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+        <button id="admin-tab-tests" onclick="setAdminTab('tests')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-700 text-white">Tests & Questions</button>
+        <button id="admin-tab-series" onclick="setAdminTab('series')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70">Test Series</button>
+        <button id="admin-tab-settings" onclick="setAdminTab('settings')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70">Settings & Password</button>
+      </div>
+
+      <!-- Admin Tests Panel -->
+      <div id="admin-panel-tests" class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold text-slate-900">Mock Tests</h3>
+          <button onclick="openTestModal()" class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold">
+            <i class="fa-solid fa-plus mr-1"></i> Add Test
+          </button>
+        </div>
+        <div id="admin-tests-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Admin Series Panel -->
+      <div id="admin-panel-series" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold text-slate-900">Test Series</h3>
+          <button onclick="openSeriesModal()" class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold">
+            <i class="fa-solid fa-plus mr-1"></i> Add Series
+          </button>
+        </div>
+        <div id="admin-series-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Admin Settings & Password Panel -->
+      <div id="admin-panel-settings" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <form onsubmit="saveBrandingSettings(event)" class="bg-white rounded-3xl p-6 border border-slate-200 space-y-4">
+          <h3 class="text-base font-bold text-slate-900">Channel Settings</h3>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Channel Name</label>
+            <input type="text" id="set-channel-name" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tagline</label>
+            <input type="text" id="set-tagline" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Introduction</label>
+            <textarea id="set-intro" rows="3" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">WhatsApp Channel URL</label>
+            <input type="url" id="set-whatsapp" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Contact Email</label>
+            <input type="email" id="set-email" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-teal-700 text-white text-sm font-bold">Save Channel Settings</button>
+        </form>
+
+        <div class="space-y-6">
+          <form onsubmit="saveApiUrlForm(event)" class="bg-white rounded-3xl p-6 border border-slate-200 space-y-3">
+            <h3 class="text-base font-bold text-slate-900">Google Apps Script Web App URL</h3>
+            <p class="text-xs text-slate-500">Paste your deployed <code class="bg-slate-100 px-1 rounded">/exec</code> URL. Leave blank to stay in Demo Mode.</p>
+            <input type="url" id="set-api-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-mono-code text-xs" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold">Save API URL</button>
+          </form>
+
+          <form onsubmit="changeAdminPasswordForm(event)" class="bg-white rounded-3xl p-6 border border-slate-200 space-y-3">
+            <h3 class="text-base font-bold text-slate-900">Change Admin Password</h3>
+            <input type="password" id="new-admin-password" required minlength="6" placeholder="New Admin Password (min 6 chars)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-bold">Update Admin Password</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2 font-semibold text-slate-700">
+        <i class="fa-solid fa-dna text-teal-600"></i>
+        <span id="footer-channel-name">Biotechnology Questions</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a id="footer-whatsapp-link" href="https://whatsapp.com/channel/0029VbCHlR8BfxoBrmJnjj29" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-700 font-medium">WhatsApp Channel</a>
+        <a id="footer-email-link" href="mailto:biotechnologyexam26@gmail.com" class="hover:text-teal-700 font-medium">biotechnologyexam26@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: ACCESS CODE GATE -->
+  <div id="modal-access-code" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-900"><i class="fa-solid fa-key text-amber-500 mr-2"></i>Enter Access Code</h3>
+        <button onclick="closeModal('modal-access-code')" class="w-9 h-9 rounded-xl hover:bg-slate-100 text-slate-500"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600">Enter the code for <strong id="access-target-name" class="text-slate-900">this test</strong>.</p>
+      <form onsubmit="verifyAccessCodeSubmit(event)" class="space-y-4">
+        <input type="text" id="access-code-input" required autocomplete="off" placeholder="e.g. BIO2026"
+               class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-teal-600 outline-none text-center font-mono-code text-lg font-bold uppercase tracking-widest" />
+        <p id="access-code-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 text-center">
+          Invalid Access Code. Please check our WhatsApp channel.
+        </p>
+        <div class="flex gap-3">
+          <button type="button" onclick="closeModal('modal-access-code')" class="flex-1 py-3 rounded-xl border border-slate-200 text-sm font-semibold">Cancel</button>
+          <button type="submit" id="btn-unlock-submit" class="flex-1 py-3 rounded-xl bg-teal-700 text-white text-sm font-bold">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ADMIN LOGIN -->
+  <div id="modal-admin-auth" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-900"><i class="fa-solid fa-user-shield text-slate-900 mr-2"></i>Admin Login</h3>
+        <button onclick="closeModal('modal-admin-auth')" class="w-9 h-9 rounded-xl hover:bg-slate-100 text-slate-500"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="handleAdminLoginSubmit(event)" class="space-y-4">
+        <input type="password" id="admin-password-input" required placeholder="Enter Admin Password"
+               class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-slate-900 outline-none text-sm" />
+        <p id="admin-auth-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+        <div class="flex gap-3">
+          <button type="button" onclick="closeModal('modal-admin-auth')" class="flex-1 py-3 rounded-xl border border-slate-200 text-sm font-semibold">Cancel</button>
+          <button type="submit" id="btn-admin-login-submit" class="flex-1 py-3 rounded-xl bg-slate-900 text-white text-sm font-bold">Sign In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: SUBMIT CONFIRM -->
+  <div id="modal-submit-confirm" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <h3 class="text-lg font-extrabold text-slate-900">Submit Test?</h3>
+      <p id="submit-confirm-text" class="text-sm text-slate-600"></p>
+      <div class="flex gap-3">
+        <button onclick="closeModal('modal-submit-confirm')" class="flex-1 py-3 rounded-xl border border-slate-200 text-sm font-semibold">Continue</button>
+        <button onclick="submitExam()" class="flex-1 py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold">Submit Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: SERIES EDITOR -->
+  <div id="modal-series-editor" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4 my-8">
+      <div class="flex items-center justify-between">
+        <h3 id="series-modal-title" class="text-lg font-extrabold text-slate-900">Test Series</h3>
+        <button onclick="closeModal('modal-series-editor')" class="w-9 h-9 rounded-xl hover:bg-slate-100 text-slate-500"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="saveSeriesSubmit(event)" class="space-y-3.5">
+        <input type="hidden" id="edit-series-id" />
+        <input type="text" id="edit-series-title" required placeholder="Series Title" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        <textarea id="edit-series-desc" rows="2" required placeholder="Description" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+        <label class="flex items-center gap-2 text-xs font-bold text-slate-800">
+          <input type="checkbox" id="edit-series-locked" checked class="w-4 h-4 accent-teal-600" />
+          <span>Require Access Code</span>
+        </label>
+        <input type="text" id="edit-series-code" placeholder="Access Code (leave blank to keep existing)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-mono-code text-sm uppercase" />
+        <div class="flex gap-3 pt-2">
+          <button type="button" onclick="closeModal('modal-series-editor')" class="flex-1 py-3 rounded-xl border border-slate-200 text-sm font-semibold">Cancel</button>
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-teal-700 text-white text-sm font-bold">Save Series</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: TEST EDITOR -->
+  <div id="modal-test-editor" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4 my-8">
+      <div class="flex items-center justify-between">
+        <h3 id="test-modal-title" class="text-lg font-extrabold text-slate-900">Mock Test</h3>
+        <button onclick="closeModal('modal-test-editor')" class="w-9 h-9 rounded-xl hover:bg-slate-100 text-slate-500"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="saveTestSubmit(event)" class="space-y-3.5">
+        <input type="hidden" id="edit-test-id" />
+        <input type="text" id="edit-test-title" required placeholder="Test Title" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        <textarea id="edit-test-desc" rows="2" required placeholder="Description" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+        <div class="grid grid-cols-2 gap-3">
+          <select id="edit-test-series" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+            <option value="">Individual Test</option>
+          </select>
+          <input type="number" id="edit-test-duration" required min="1" max="300" value="15" placeholder="Duration (min)" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <input type="number" step="0.5" id="edit-test-marks" required value="4" placeholder="+Marks / Q" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <input type="number" step="0.25" min="0" id="edit-test-neg" required value="1" placeholder="Negative Marking" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <label class="flex items-center gap-2 text-xs font-bold text-slate-800">
+          <input type="checkbox" id="edit-test-locked" onchange="toggleTestCodeField()" class="w-4 h-4 accent-teal-600" />
+          <span>Require Access Code</span>
+        </label>
+        <div id="edit-test-code-wrap">
+          <input type="text" id="edit-test-code" placeholder="Access Code (leave blank to keep existing)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-mono-code text-sm uppercase" />
+        </div>
+        <div class="flex gap-3 pt-2">
+          <button type="button" onclick="closeModal('modal-test-editor')" class="flex-1 py-3 rounded-xl border border-slate-200 text-sm font-semibold">Cancel</button>
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-teal-700 text-white text-sm font-bold">Save Test</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 6: QUESTION MANAGER -->
+  <div id="modal-question-manager" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/70 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-5 sm:p-7 shadow-2xl border border-slate-200 space-y-5 my-6 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="qm-title" class="text-lg font-extrabold text-slate-900">Manage Questions</h3>
+        <button onclick="closeModal('modal-question-manager')" class="w-9 h-9 rounded-xl hover:bg-slate-100 text-slate-500"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <form onsubmit="saveQuestionSubmit(event)" class="lg:col-span-7 bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+          <input type="hidden" id="edit-q-id" />
+          <div class="grid grid-cols-3 gap-2">
+            <select id="edit-q-type" onchange="toggleQMTypeUI()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+              <option value="MCQ">MCQ</option>
+              <option value="MSQ">MSQ</option>
+              <option value="NAT">NAT</option>
+            </select>
+            <input type="number" step="0.5" id="edit-q-marks" value="4" required class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
+            <input type="number" step="0.25" min="0" id="edit-q-neg" value="1" required class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
+          </div>
+          <textarea id="edit-q-text" rows="3" required placeholder="Question text..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm"></textarea>
+          <div id="qm-options-box" class="space-y-2">
+            <div class="flex items-center gap-2"><input type="checkbox" id="qm-c-0" onchange="enforceMCQ(0)" /><input type="text" id="qm-o-0" placeholder="Option A" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" /></div>
+            <div class="flex items-center gap-2"><input type="checkbox" id="qm-c-1" onchange="enforceMCQ(1)" /><input type="text" id="qm-o-1" placeholder="Option B" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" /></div>
+            <div class="flex items-center gap-2"><input type="checkbox" id="qm-c-2" onchange="enforceMCQ(2)" /><input type="text" id="qm-o-2" placeholder="Option C" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" /></div>
+            <div class="flex items-center gap-2"><input type="checkbox" id="qm-c-3" onchange="enforceMCQ(3)" /><input type="text" id="qm-o-3" placeholder="Option D" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" /></div>
+          </div>
+          <div id="qm-nat-box" class="hidden grid grid-cols-2 gap-2">
+            <input type="number" step="any" id="qm-nat-min" placeholder="NAT Min" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono-code" />
+            <input type="number" step="any" id="qm-nat-max" placeholder="NAT Max" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono-code" />
+          </div>
+          <textarea id="edit-q-exp" rows="2" required placeholder="Explanation..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs"></textarea>
+          <div class="flex gap-2">
+            <button type="button" onclick="resetQuestionForm()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold">Reset</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-teal-700 text-white text-xs font-bold">Save Question</button>
+          </div>
+        </form>
+        <div id="qm-list" class="lg:col-span-5 space-y-2.5 max-h-[500px] overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 7: GOOGLE SHEETS & APPS SCRIPT SETUP DRAWER -->
+  <div id="modal-setup-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-2xl h-full overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Google Sheets + Apps Script Setup</h3>
+          <p class="text-xs text-slate-500">Exact sheet tabs, headers, and copyable <code class="font-mono-code">Code.gs</code> backend.</p>
+        </div>
+        <button onclick="closeModal('modal-setup-drawer')" class="w-9 h-9 rounded-xl hover:bg-slate-100 text-slate-500"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="space-y-2 text-xs text-slate-700 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+        <p class="font-bold text-slate-900">1. Create 5 Tabs in Google Sheets with these exact headers:</p>
+        <ul class="list-disc pl-5 space-y-1 font-mono-code text-[11px]">
+          <li><strong>Settings</strong>: key, value</li>
+          <li><strong>Series</strong>: id, title, description, isLocked, accessCode</li>
+          <li><strong>Tests</strong>: id, seriesId, title, description, durationMin, marksPerQ, negativeMarking, isLocked, accessCode</li>
+          <li><strong>Questions</strong>: id, testId, type, marks, negative, text, optionsJson, correctIndicesJson, natMin, natMax, explanation</li>
+          <li><strong>AdminAuth</strong>: passwordHash</li>
+        </ul>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-900 uppercase">2. Apps Script Backend (Code.gs)</span>
+          <button onclick="copyCodeGS()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold">
+            <i class="fa-regular fa-copy mr-1"></i> Copy Code.gs
+          </button>
+        </div>
+        <pre id="code-gs-block" class="p-4 rounded-2xl bg-slate-950 text-emerald-300 font-mono-code text-[11px] overflow-x-auto leading-relaxed">const SHEET_ID = SpreadsheetApp.getActiveSpreadsheet().getId();
+
+function doGet(e) {
+  const action = (e.parameter.action || 'catalog').toLowerCase();
+  if (action === 'catalog') {
+    return jsonResponse(getPublicCatalog_());
+  }
+  if (action === 'unlock') {
+    const type = e.parameter.type || 'test';
+    const id = e.parameter.id || '';
+    const code = (e.parameter.code || '').trim().toUpperCase();
+    return jsonResponse(unlockResource_(type, id, code));
+  }
+  return jsonResponse({ ok: false, error: 'Invalid GET action' });
+}
+
+function doPost(e) {
+  const body = JSON.parse(e.postData.contents || '{}');
+  const action = body.action || '';
+  const password = String(body.password || '');
+
+  if (action === 'adminLogin') {
+    return jsonResponse({ ok: verifyAdminPassword_(password) });
+  }
+  if (!verifyAdminPassword_(password)) {
+    return jsonResponse({ ok: false, error: 'Unauthorized' });
+  }
+
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  if (action === 'saveSettings') {
+    upsertSettings_(ss, body.settings || {});
+    return jsonResponse({ ok: true });
+  }
+  if (action === 'changePassword') {
+    setAdminPassword_(ss, String(body.newPassword || ''));
+    return jsonResponse({ ok: true });
+  }
+  if (action === 'saveSeries') {
+    upsertRowById_(ss.getSheetByName('Series'), body.series);
+    return jsonResponse({ ok: true });
+  }
+  if (action === 'deleteSeries') {
+    deleteRowById_(ss.getSheetByName('Series'), body.id);
+    return jsonResponse({ ok: true });
+  }
+  if (action === 'saveTest') {
+    upsertRowById_(ss.getSheetByName('Tests'), body.test);
+    return jsonResponse({ ok: true });
+  }
+  if (action === 'deleteTest') {
+    deleteRowById_(ss.getSheetByName('Tests'), body.id);
+    return jsonResponse({ ok: true });
+  }
+  if (action === 'saveQuestion') {
+    upsertRowById_(ss.getSheetByName('Questions'), body.question);
+    return jsonResponse({ ok: true });
+  }
+  if (action === 'deleteQuestion') {
+    deleteRowById_(ss.getSheetByName('Questions'), body.id);
+    return jsonResponse({ ok: true });
+  }
+  if (action === 'adminGetQuestions') {
+    const rows = sheetToObjects_(ss.getSheetByName('Questions'));
+    return jsonResponse({ ok: true, questions: rows.filter(r => r.testId === body.testId) });
+  }
+  return jsonResponse({ ok: false, error: 'Unknown action' });
+}
+
+function getPublicCatalog_() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  const settings = getSettingsMap_(ss);
+  const series = sheetToObjects_(ss.getSheetByName('Series')).map(s => ({
+    id: s.id,
+    title: s.title,
+    description: s.description,
+    isLocked: String(s.isLocked) === 'true'
+  }));
+  const questions = sheetToObjects_(ss.getSheetByName('Questions'));
+  const tests = sheetToObjects_(ss.getSheetByName('Tests')).map(t => ({
+    id: t.id,
+    seriesId: t.seriesId || '',
+    title: t.title,
+    description: t.description,
+    durationMin: Number(t.durationMin || 15),
+    marksPerQ: Number(t.marksPerQ || 4),
+    negativeMarking: Number(t.negativeMarking || 1),
+    isLocked: String(t.isLocked) === 'true',
+    questionCount: questions.filter(q => q.testId === t.id).length
+  }));
+  return { ok: true, settings, series, tests };
+}
+
+function unlockResource_(type, id, code) {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  if (type === 'series') {
+    const s = sheetToObjects_(ss.getSheetByName('Series')).find(x => String(x.id) === String(id));
+    if (!s) return { ok: false, error: 'Series not found' };
+    if (String(s.isLocked) === 'true' && String(s.accessCode || '').trim().toUpperCase() !== code) {
+      return { ok: false, error: 'Invalid series access code' };
+    }
+    const testIds = sheetToObjects_(ss.getSheetByName('Tests'))
+      .filter(t => String(t.seriesId) === String(id))
+      .map(t => t.id);
+    return { ok: true, unlockedTestIds: testIds };
+  }
+  const t = sheetToObjects_(ss.getSheetByName('Tests')).find(x => String(x.id) === String(id));
+  if (!t) return { ok: false, error: 'Test not found' };
+  const parentSeries = t.seriesId
+    ? sheetToObjects_(ss.getSheetByName('Series')).find(s => String(s.id) === String(t.seriesId))
+    : null;
+  const testCodeOk = String(t.accessCode || '').trim().toUpperCase() === code;
+  const seriesCodeOk = parentSeries && String(parentSeries.accessCode || '').trim().toUpperCase() === code;
+  if (String(t.isLocked) === 'true' && !testCodeOk && !seriesCodeOk) {
+    return { ok: false, error: 'Invalid access code' };
+  }
+  const questions = sheetToObjects_(ss.getSheetByName('Questions'))
+    .filter(q => String(q.testId) === String(id))
+    .map(q => ({
+      id: q.id,
+      type: q.type,
+      marks: Number(q.marks || 4),
+      negative: Number(q.negative || 0),
+      text: q.text,
+      options: JSON.parse(q.optionsJson || '[]'),
+      correctIndices: JSON.parse(q.correctIndicesJson || '[]'),
+      natMin: q.natMin === '' ? null : Number(q.natMin),
+      natMax: q.natMax === '' ? null : Number(q.natMax),
+      explanation: q.explanation || ''
+    }));
+  return { ok: true, questions };
+}
+
+function hash_(str) {
+  const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, str);
+  return bytes.map(b => ('0' + (b & 0xFF).toString(16)).slice(-2)).join('');
+}
+
+function verifyAdminPassword_(plain) {
+  const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName('AdminAuth');
+  const data = sheet.getDataRange().getValues();
+  if (data.length < 2 || !data[1][0]) {
+    sheet.getRange(2, 1).setValue(hash_(plain || 'admin123'));
+    return (plain || 'admin123') === 'admin123';
+  }
+  return String(data[1][0]) === hash_(plain);
+}
+
+function setAdminPassword_(ss, newPassword) {
+  const sheet = ss.getSheetByName('AdminAuth');
+  sheet.getRange(2, 1).setValue(hash_(newPassword));
+}
+
+function getSettingsMap_(ss) {
+  const rows = sheetToObjects_(ss.getSheetByName('Settings'));
+  const map = {};
+  rows.forEach(r => { if (r.key) map[r.key] = r.value; });
+  return map;
+}
+
+function upsertSettings_(ss, obj) {
+  const sheet = ss.getSheetByName('Settings');
+  Object.keys(obj).forEach(k => upsertRowById_(sheet, { key: k, value: obj[k] }, 'key'));
+}
+
+function sheetToObjects_(sheet) {
+  const values = sheet.getDataRange().getValues();
+  if (values.length < 2) return [];
+  const headers = values[0];
+  return values.slice(1).filter(r => r.some(c => c !== '')).map(r => {
+    const obj = {};
+    headers.forEach((h, i) => { obj[h] = r[i]; });
+    return obj;
+  });
+}
+
+function upsertRowById_(sheet, obj, idKey = 'id') {
+  const values = sheet.getDataRange().getValues();
+  const headers = values[0];
+  const idCol = headers.indexOf(idKey);
+  const rowValues = headers.map(h => {
+    const v = obj[h];
+    return typeof v === 'object' && v !== null ? JSON.stringify(v) : (v ?? '');
+  });
+  for (let i = 1; i < values.length; i++) {
+    if (String(values[i][idCol]) === String(obj[idKey])) {
+      sheet.getRange(i + 1, 1, 1, headers.length).setValues([rowValues]);
+      return;
+    }
+  }
+  sheet.appendRow(rowValues);
+}
+
+function deleteRowById_(sheet, id) {
+  const values = sheet.getDataRange().getValues();
+  const idCol = values[0].indexOf('id');
+  for (let i = values.length - 1; i >= 1; i--) {
+    if (String(values[i][idCol]) === String(id)) {
+      sheet.deleteRow(i + 1);
+    }
+  }
+}
+
+function jsonResponse(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION & DEMO FALLBACK (NO PLAINTEXT CODES IN PUBLIC CATALOG)
+    // =========================================================================
+    const API_STORAGE_KEY = "biotech_apps_script_url_v1";
+    const DEFAULT_API_URL = ""; // Optional: paste your deployed Google Apps Script /exec URL
+
+    let apiUrl = localStorage.getItem(API_STORAGE_KEY) || DEFAULT_API_URL;
+    let adminPasswordSession = "";
+    let isAdminLoggedIn = false;
+
+    const demoBackend = {
+      settings: {
+        channelName: "Biotechnology Questions",
+        tagline: "Official Online Mock Test & Practice Portal",
+        intro: "Practice exam-standard MCQ, MSQ, and NAT mock tests for CSIR-NET Life Sciences, GATE Biotechnology, DBT-BET & IIT-JAM. Enter the Access Code shared on our WhatsApp Channel to unlock restricted tests and view instant explanations.",
+        whatsappUrl: "https://whatsapp.com/channel/0029VbCHlR8BfxoBrmJnjj29",
+        email: "biotechnologyexam26@gmail.com"
+      },
+      adminPassword: "admin123",
+      series: [
+        { id: "ser-1", title: "CSIR-NET & GATE Booster Series", description: "Unit-wise mock tests covering Molecular Biology, Genetics & Bioprocess.", isLocked: true, accessCode: "BIO2026" }
+      ],
+      tests: [
+        { id: "tst-free", seriesId: "", title: "Free Diagnostic Mini-Mock", description: "Open sample test with MCQ, MSQ, and NAT questions.", durationMin: 10, marksPerQ: 4, negativeMarking: 1, isLocked: false, accessCode: "" },
+        { id: "tst-mol", seriesId: "", title: "Molecular Biology Rapid Test", description: "Operons, transcription, and DNA repair.", durationMin: 15, marksPerQ: 4, negativeMarking: 1, isLocked: true, accessCode: "MOL101" },
+        { id: "tst-rdna", seriesId: "ser-1", title: "Unit 1: rDNA Technology", description: "Vectors, PCR, CRISPR & cloning.", durationMin: 15, marksPerQ: 4, negativeMarking: 1, isLocked: true, accessCode: "" }
+      ],
+      questions: {
+        "tst-free": [
+          { id: "q1", type: "MCQ", marks: 4, negative: 1, text: "Which enzyme repairs UV-induced pyrimidine dimers in E. coli NER?", options: ["DNA Ligase", "UvrABC excinuclease", "RecA", "Topo II"], correctIndices: [1], natMin: null, natMax: null, explanation: "UvrABC excinuclease excises bulky lesions during Nucleotide Excision Repair." },
+          { id: "q2", type: "MSQ", marks: 4, negative: 0, text: "Select all true statements about Taq polymerase:", options: ["5'->3' polymerase activity", "3'->5' proofreading activity", "From Thermus aquaticus", "Often adds 3' A-overhang"], correctIndices: [0, 2, 3], natMin: null, natMax: null, explanation: "Taq lacks 3'->5' proofreading and adds 3' A-overhangs." },
+          { id: "q3", type: "NAT", marks: 4, negative: 0, text: "How many 2^10 amplicon copies are produced from 1 DNA template after 10 PCR cycles?", options: [], correctIndices: [], natMin: 1024, natMax: 1024, explanation: "2^10 = 1024 copies." }
+        ],
+        "tst-mol": [
+          { id: "q4", type: "MCQ", marks: 4, negative: 1, text: "Which lac operon mutation is trans-dominant and uninducible?", options: ["O^c", "I^s", "Z^-", "P^-"], correctIndices: [1], natMin: null, natMax: null, explanation: "I^s super-repressor cannot bind allolactose and remains bound to the operator." }
+        ],
+        "tst-rdna": [
+          { id: "q5", type: "NAT", marks: 4, negative: 0, text: "Calculate initial velocity v0 (umol/min) if Vmax=100, Km=2, [S]=6.", options: [], correctIndices: [], natMin: 75, natMax: 75, explanation: "v0 = (100 * 6) / (2 + 6) = 75." }
+        ]
+      }
+    };
+
+    let catalogState = { settings: {}, series: [], tests: [] };
+    let unlockedSeries = new Set(JSON.parse(sessionStorage.getItem("bq_ser") || "[]"));
+    let unlockedTests = new Set(JSON.parse(sessionStorage.getItem("bq_tst") || "[]"));
+    let pendingUnlock = null;
+    let activeQMTestId = null;
+    let activeQMQuestions = [];
+    let currentHomeTab = "all";
+
+    let exam = {
+      meta: null,
+      questions: [],
+      index: 0,
+      responses: {},
+      review: new Set(),
+      seconds: 0,
+      timer: null
+    };
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function escapeHTML(s) {
+      return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+    function showToast(msg, type = "success") {
+      const c = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      const cls = type === "error" ? "bg-rose-700 border-rose-400" : type === "info" ? "bg-teal-800 border-teal-400" : "bg-slate-900 border-teal-500";
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl text-white text-xs sm:text-sm font-semibold shadow-lg border-l-4 ${cls}`;
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+    function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+    function switchView(id) {
+      ["view-home","view-exam","view-result","view-admin"].forEach(v => document.getElementById(v).classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function updateBadge() {
+      const dot = document.getElementById("backend-dot");
+      const txt = document.getElementById("backend-text");
+      const badge = document.getElementById("backend-badge");
+      if (apiUrl) {
+        badge.className = "hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200";
+        dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+        txt.textContent = "Sheets API";
+      } else {
+        badge.className = "hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200";
+        dot.className = "w-2 h-2 rounded-full bg-amber-500";
+        txt.textContent = "Demo Mode";
+      }
+    }
+
+    async function apiGet(params) {
+      const qs = new URLSearchParams(params).toString();
+      const res = await fetch(`${apiUrl}?${qs}`);
+      return res.json();
+    }
+    async function apiPost(payload) {
+      const res = await fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    // =========================================================================
+    // CATALOG & BRANDING
+    // =========================================================================
+    async function refreshCatalog() {
+      updateBadge();
+      if (apiUrl) {
+        try {
+          const data = await apiGet({ action: "catalog" });
+          if (data.ok) {
+            catalogState = {
+              settings: { ...demoBackend.settings, ...(data.settings || {}) },
+              series: data.series || [],
+              tests: data.tests || []
+            };
+            renderBranding();
+            renderHome();
+            return;
+          }
+        } catch (err) {
+          showToast("Failed to load Sheets catalog. Using demo fallback.", "error");
+        }
+      }
+      catalogState = {
+        settings: { ...demoBackend.settings },
+        series: demoBackend.series.map(({ id, title, description, isLocked }) => ({ id, title, description, isLocked })),
+        tests: demoBackend.tests.map(t => ({
+          id: t.id, seriesId: t.seriesId, title: t.title, description: t.description,
+          durationMin: t.durationMin, marksPerQ: t.marksPerQ, negativeMarking: t.negativeMarking,
+          isLocked: t.isLocked, questionCount: (demoBackend.questions[t.id] || []).length
+        }))
+      };
+      renderBranding();
+      renderHome();
+    }
+
+    function renderBranding() {
+      const s = catalogState.settings;
+      document.getElementById("nav-channel-name").textContent = s.channelName;
+      document.getElementById("hero-title").textContent = s.channelName;
+      document.getElementById("hero-tagline").textContent = s.tagline;
+      document.getElementById("hero-intro").textContent = s.intro;
+      document.getElementById("footer-channel-name").textContent = s.channelName;
+      ["nav-whatsapp-link","hero-whatsapp-btn","footer-whatsapp-link"].forEach(id => document.getElementById(id).href = s.whatsappUrl);
+      document.getElementById("hero-email-btn").href = `mailto:${s.email}`;
+      document.getElementById("hero-email-text").textContent = s.email;
+      document.getElementById("footer-email-link").href = `mailto:${s.email}`;
+      document.getElementById("footer-email-link").textContent = s.email;
+    }
+
+    function setHomeTab(tab) {
+      currentHomeTab = tab;
+      ["all","series","individual"].forEach(t => {
+        const b = document.getElementById(`tab-home-${t}`);
+        b.className = t === tab
+          ? "px-4 py-2 rounded-xl text-sm font-bold bg-teal-700 text-white shadow-xs transition"
+          : "px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-200/70 transition";
+      });
+      document.getElementById("section-test-series").classList.toggle("hidden", tab === "individual");
+      document.getElementById("section-individual-tests").classList.toggle("hidden", tab === "series");
+    }
+
+    function renderHome() {
+      const sGrid = document.getElementById("series-grid");
+      sGrid.innerHTML = catalogState.series.map(s => {
+        const isOpen = !s.isLocked || unlockedSeries.has(s.id);
+        const children = catalogState.tests.filter(t => t.seriesId === s.id);
+        return `
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border ${isOpen ? "border-emerald-300" : "border-slate-200"} shadow-xs flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full text-xs font-bold ${isOpen ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800 border border-amber-200"}">
+                  <i class="fa-solid ${isOpen ? "fa-lock-open" : "fa-lock"} mr-1"></i>${isOpen ? "Unlocked" : "Access Code Required"}
+                </span>
+                <span class="text-xs font-bold text-slate-500">${children.length} Tests</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-slate-900">${escapeHTML(s.title)}</h3>
+              <p class="text-xs sm:text-sm text-slate-600">${escapeHTML(s.description)}</p>
+              <div class="space-y-2 pt-1">
+                ${children.map(t => `
+                  <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <div class="min-w-0">
+                      <div class="text-xs sm:text-sm font-bold text-slate-800 truncate">${escapeHTML(t.title)}</div>
+                      <div class="text-[11px] text-slate-500">${t.questionCount} Qs • ${t.durationMin}m • -${t.negativeMarking}</div>
+                    </div>
+                    <button onclick="handleTestClick('${t.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${isOpen || !t.isLocked ? "bg-teal-700 text-white" : "bg-slate-200 text-slate-700"}">
+                      ${isOpen || !t.isLocked ? "Start" : '<i class="fa-solid fa-lock"></i>'}
+                    </button>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+            ${!isOpen ? `<button onclick="openUnlockModal('series','${s.id}','${escapeHTML(s.title)}')" class="w-full py-3 rounded-xl bg-slate-900 text-white text-sm font-bold"><i class="fa-solid fa-key text-amber-400 mr-1.5"></i>Unlock Series</button>` : ""}
+          </div>
+        `;
+      }).join("") || `<div class="col-span-full bg-white rounded-2xl p-6 border border-slate-200 text-center text-sm text-slate-500">No Test Series available.</div>`;
+
+      const standalone = catalogState.tests.filter(t => !t.seriesId);
+      document.getElementById("individual-tests-grid").innerHTML = standalone.map(t => {
+        const parentOpen = t.seriesId && unlockedSeries.has(t.seriesId);
+        const isOpen = !t.isLocked || unlockedTests.has(t.id) || parentOpen;
+        return `
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${!t.isLocked ? "bg-emerald-50 text-emerald-700" : isOpen ? "bg-teal-50 text-teal-700" : "bg-amber-50 text-amber-800 border border-amber-200"}">
+                  ${!t.isLocked ? "Free Open" : isOpen ? "Unlocked" : "Access Code"}
+                </span>
+                <span class="text-xs font-semibold text-slate-500">${t.durationMin}m • -${t.negativeMarking}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHTML(t.title)}</h3>
+              <p class="text-xs text-slate-600">${escapeHTML(t.description)}</p>
+            </div>
+            <div class="pt-2 border-t border-slate-100 space-y-3">
+              <div class="flex justify-between text-xs font-semibold text-slate-500">
+                <span>${t.questionCount} Questions</span>
+                <span>+${t.marksPerQ}/Q</span>
+              </div>
+              <button onclick="handleTestClick('${t.id}')" class="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold">
+                ${isOpen ? "Start Test" : '<i class="fa-solid fa-key text-amber-400 mr-1.5"></i>Enter Access Code'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("") || `<div class="col-span-full bg-white rounded-2xl p-6 border border-slate-200 text-center text-sm text-slate-500">No Individual Tests available.</div>`;
+    }
+
+    // =========================================================================
+    // ACCESS CODE UNLOCK & EXAM RUNNER
+    // =========================================================================
+    function openUnlockModal(type, id, title) {
+      pendingUnlock = { type, id };
+      document.getElementById("access-target-name").textContent = title;
+      document.getElementById("access-code-input").value = "";
+      document.getElementById("access-code-error").classList.add("hidden");
+      openModal("modal-access-code");
+      setTimeout(() => document.getElementById("access-code-input").focus(), 100);
+    }
+
+    async function handleTestClick(testId) {
+      const test = catalogState.tests.find(t => t.id === testId);
+      if (!test) return;
+      const parentOpen = test.seriesId && unlockedSeries.has(test.seriesId);
+      const isOpen = !test.isLocked || unlockedTests.has(test.id) || parentOpen;
+      if (!isOpen) {
+        openUnlockModal("test", test.id, test.title);
+        return;
+      }
+      await loadAndStartExam(test, "");
+    }
+
+    async function verifyAccessCodeSubmit(e) {
+      e.preventDefault();
+      const code = document.getElementById("access-code-input").value.trim().toUpperCase();
+      const errEl = document.getElementById("access-code-error");
+      const btn = document.getElementById("btn-unlock-submit");
+      btn.disabled = true;
+
+      try {
+        if (apiUrl) {
+          const res = await apiGet({ action: "unlock", type: pendingUnlock.type, id: pendingUnlock.id, code });
+          if (!res.ok) { errEl.classList.remove("hidden"); return; }
+          if (pendingUnlock.type === "series") {
+            unlockedSeries.add(pendingUnlock.id);
+            sessionStorage.setItem("bq_ser", JSON.stringify([...unlockedSeries]));
+            closeModal("modal-access-code");
+            renderHome();
+            showToast("Series unlocked!");
+          } else {
+            unlockedTests.add(pendingUnlock.id);
+            sessionStorage.setItem("bq_tst", JSON.stringify([...unlockedTests]));
+            closeModal("modal-access-code");
+            const meta = catalogState.tests.find(t => t.id === pendingUnlock.id);
+            startExam(meta, res.questions || []);
+          }
+          return;
+        }
+
+        // Demo fallback
+        if (pendingUnlock.type === "series") {
+          const s = demoBackend.series.find(x => x.id === pendingUnlock.id);
+          if (s && s.accessCode.toUpperCase() === code) {
+            unlockedSeries.add(s.id);
+            sessionStorage.setItem("bq_ser", JSON.stringify([...unlockedSeries]));
+            closeModal("modal-access-code");
+            renderHome();
+            showToast("Series unlocked (Demo)!");
+          } else errEl.classList.remove("hidden");
+        } else {
+          const t = demoBackend.tests.find(x => x.id === pendingUnlock.id);
+          const parent = t?.seriesId ? demoBackend.series.find(s => s.id === t.seriesId) : null;
+          const ok = (t && t.accessCode.toUpperCase() === code) || (parent && parent.accessCode.toUpperCase() === code);
+          if (ok) {
+            unlockedTests.add(t.id);
+            sessionStorage.setItem("bq_tst", JSON.stringify([...unlockedTests]));
+            closeModal("modal-access-code");
+            startExam(t, demoBackend.questions[t.id] || []);
+          } else errEl.classList.remove("hidden");
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function loadAndStartExam(meta, code) {
+      if (apiUrl) {
+        const res = await apiGet({ action: "unlock", type: "test", id: meta.id, code });
+        if (!res.ok) { showToast(res.error || "Unable to load test", "error"); return; }
+        startExam(meta, res.questions || []);
+        return;
+      }
+      startExam(meta, demoBackend.questions[meta.id] || []);
+    }
+
+    function startExam(meta, questions) {
+      if (!questions.length) { showToast("No questions in this test yet.", "error"); return; }
+      if (exam.timer) clearInterval(exam.timer);
+      exam = { meta, questions, index: 0, responses: {}, review: new Set(), seconds: Number(meta.durationMin || 15) * 60, timer: null };
+      document.getElementById("exam-title").textContent = meta.title;
+      switchView("view-exam");
+      renderExamQ();
+      renderPalette();
+      tickTimer();
+      exam.timer = setInterval(() => {
+        exam.seconds -= 1;
+        tickTimer();
+        if (exam.seconds <= 0) { clearInterval(exam.timer); submitExam(); }
+      }, 1000);
+    }
+
+    function tickTimer() {
+      const s = Math.max(0, exam.seconds);
+      document.getElementById("exam-timer-display").textContent = `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+    }
+
+    function renderExamQ() {
+      const q = exam.questions[exam.index];
+      const letters = ["A","B","C","D"];
+      document.getElementById("exam-progress-text").textContent = `Question ${exam.index + 1} of ${exam.questions.length}`;
+      document.getElementById("q-number-badge").textContent = `Q${exam.index + 1}`;
+      document.getElementById("q-type-badge").textContent = q.type;
+      document.getElementById("q-pos-marks").textContent = `+${q.marks} Marks`;
+      document.getElementById("q-neg-marks").textContent = `-${q.negative} Neg`;
+      document.getElementById("q-stem-text").textContent = q.text;
+
+      const box = document.getElementById("q-options-container");
+      const r = exam.responses[q.id];
+      if (q.type === "MCQ") {
+        box.innerHTML = (q.options || []).map((o, i) => `
+          <button type="button" onclick="setMCQ(${i})" class="w-full text-left p-4 rounded-2xl border-2 flex items-center gap-3 ${r === i ? "border-teal-600 bg-teal-50" : "border-slate-200 bg-white"}">
+            <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${r === i ? "bg-teal-700 text-white" : "bg-slate-100"}">${letters[i]}</span>
+            <span class="text-sm font-medium">${escapeHTML(o)}</span>
+          </button>
+        `).join("");
+      } else if (q.type === "MSQ") {
+        const arr = Array.isArray(r) ? r : [];
+        box.innerHTML = (q.options || []).map((o, i) => `
+          <button type="button" onclick="toggleMSQ(${i})" class="w-full text-left p-4 rounded-2xl border-2 flex items-center gap-3 ${arr.includes(i) ? "border-teal-600 bg-teal-50" : "border-slate-200 bg-white"}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold ${arr.includes(i) ? "bg-teal-700 text-white" : "bg-slate-100"}">${arr.includes(i) ? "✓" : letters[i]}</span>
+            <span class="text-sm font-medium">${escapeHTML(o)}</span>
+          </button>
+        `).join("");
+      } else {
+        box.innerHTML = `<input type="number" step="any" value="${escapeHTML(r ?? "")}" oninput="setNAT(this.value)" placeholder="Enter numerical value" class="w-full sm:w-72 px-4 py-3 rounded-xl border-2 border-slate-300 font-mono-code text-lg font-bold" />`;
+      }
+      document.getElementById("btn-prev-q").disabled = exam.index === 0;
+    }
+
+    function setMCQ(i) { exam.responses[exam.questions[exam.index].id] = i; renderExamQ(); renderPalette(); }
+    function toggleMSQ(i) {
+      const q = exam.questions[exam.index];
+      const arr = Array.isArray(exam.responses[q.id]) ? [...exam.responses[q.id]] : [];
+      const idx = arr.indexOf(i);
+      if (idx >= 0) arr.splice(idx, 1); else { arr.push(i); arr.sort((a,b)=>a-b); }
+      exam.responses[q.id] = arr;
+      renderExamQ(); renderPalette();
+    }
+    function setNAT(v) { exam.responses[exam.questions[exam.index].id] = v; renderPalette(); }
+    function clearCurrentResponse() { delete exam.responses[exam.questions[exam.index].id]; renderExamQ(); renderPalette(); }
+    function toggleMarkReview() {
+      const id = exam.questions[exam.index].id;
+      if (exam.review.has(id)) exam.review.delete(id); else exam.review.add(id);
+      renderPalette();
+    }
+    function prevQuestion() { if (exam.index > 0) { exam.index--; renderExamQ(); renderPalette(); } }
+    function nextQuestion() { if (exam.index < exam.questions.length - 1) { exam.index++; renderExamQ(); renderPalette(); } else openSubmitConfirmModal(); }
+    function jumpQ(i) { exam.index = i; renderExamQ(); renderPalette(); if (window.innerWidth < 1024) document.getElementById("exam-palette-sidebar").classList.add("hidden"); }
+    function toggleMobilePalette() { document.getElementById("exam-palette-sidebar").classList.toggle("hidden"); }
+
+    function isAnswered(q) {
+      const r = exam.responses[q.id];
+      if (q.type === "MCQ") return typeof r === "number";
+      if (q.type === "MSQ") return Array.isArray(r) && r.length > 0;
+      return r !== undefined && String(r).trim() !== "" && !isNaN(Number(r));
+    }
+
+    function renderPalette() {
+      document.getElementById("question-palette-grid").innerHTML = exam.questions.map((q, i) => {
+        const cls = exam.review.has(q.id) ? "bg-amber-500 text-white" : isAnswered(q) ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-700";
+        const ring = i === exam.index ? "ring-2 ring-teal-700" : "";
+        return `<button type="button" onclick="jumpQ(${i})" class="h-10 rounded-xl font-bold text-xs ${cls} ${ring}">${i+1}</button>`;
+      }).join("");
+    }
+
+    function openSubmitConfirmModal() {
+      const ans = exam.questions.filter(isAnswered).length;
+      document.getElementById("submit-confirm-text").textContent = `Answered ${ans} of ${exam.questions.length} questions.`;
+      openModal("modal-submit-confirm");
+    }
+
+    function submitExam() {
+      closeModal("modal-submit-confirm");
+      if (exam.timer) clearInterval(exam.timer);
+      let marks = 0, maxMarks = 0, correct = 0, incorrect = 0, unattempted = 0;
+      const letters = ["A","B","C","D"];
+
+      const html = exam.questions.map((q, i) => {
+        const pos = Number(q.marks || 4), neg = Number(q.negative || 0);
+        maxMarks += pos;
+        const ans = isAnswered(q);
+        const r = exam.responses[q.id];
+        let ok = false, yourAns = "Unattempted", rightAns = "";
+
+        if (q.type === "MCQ") {
+          const c = (q.correctIndices || [])[0];
+          rightAns = c !== undefined ? `${letters[c]}. ${q.options[c]}` : "";
+          if (ans) { yourAns = `${letters[r]}. ${q.options[r]}`; ok = r === c; }
+        } else if (q.type === "MSQ") {
+          const c = [...(q.correctIndices || [])].sort((a,b)=>a-b);
+          rightAns = c.map(x => `${letters[x]}. ${q.options[x]}`).join(", ");
+          if (ans) { const s = [...r].sort((a,b)=>a-b); yourAns = s.map(x => `${letters[x]}. ${q.options[x]}`).join(", "); ok = s.length === c.length && s.every((v,idx)=>v===c[idx]); }
+        } else {
+          rightAns = q.natMin === q.natMax ? `${q.natMin}` : `${q.natMin} to ${q.natMax}`;
+          if (ans) { const n = Number(r); yourAns = `${n}`; ok = n >= Number(q.natMin) && n <= Number(q.natMax); }
+        }
+
+        if (!ans) unattempted++;
+        else if (ok) { correct++; marks += pos; }
+        else { incorrect++; marks -= neg; }
+
+        return `
+          <div class="bg-white rounded-3xl p-5 border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slate-900">Q${i+1} (${q.type})</span>
+              <span class="text-xs font-bold ${!ans ? "text-slate-500" : ok ? "text-emerald-700" : "text-rose-700"}">${!ans ? "Unattempted" : ok ? "Correct" : "Incorrect"}</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-900">${escapeHTML(q.text)}</p>
+            <div class="grid sm:grid-cols-2 gap-2 text-xs">
+              <div class="p-3 rounded-xl bg-slate-50"><strong>Your Answer:</strong> ${escapeHTML(yourAns)}</div>
+              <div class="p-3 rounded-xl bg-teal-50"><strong>Correct:</strong> ${escapeHTML(rightAns)}</div>
+            </div>
+            <p class="text-xs text-slate-600 bg-amber-50/60 p-3 rounded-xl"><strong>Explanation:</strong> ${escapeHTML(q.explanation)}</p>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("res-test-title").textContent = exam.meta.title;
+      document.getElementById("res-score").textContent = marks;
+      document.getElementById("res-max-score").textContent = `/${maxMarks}`;
+      document.getElementById("res-percentage").textContent = `${maxMarks ? Math.max(0, Math.round((marks/maxMarks)*1000)/10) : 0}%`;
+      document.getElementById("res-correct").textContent = correct;
+      document.getElementById("res-incorrect").textContent = incorrect;
+      document.getElementById("res-unattempted").textContent = unattempted;
+      document.getElementById("res-solutions-list").innerHTML = html;
+      switchView("view-result");
+    }
+
+    function retakeCurrentTest() { if (exam.meta) startExam(exam.meta, exam.questions); }
+    function navigateHome() { if (exam.timer) clearInterval(exam.timer); switchView("view-home"); refreshCatalog(); }
+
+    // =========================================================================
+    // ADMIN AUTH & CRUD
+    // =========================================================================
+    function openAdminAuthModal() {
+      if (isAdminLoggedIn) { enterAdmin(); return; }
+      document.getElementById("admin-password-input").value = "";
+      document.getElementById("admin-auth-error").classList.add("hidden");
+      openModal("modal-admin-auth");
+    }
+
+    async function handleAdminLoginSubmit(e) {
+      e.preventDefault();
+      const pw = document.getElementById("admin-password-input").value;
+      const err = document.getElementById("admin-auth-error");
+      if (apiUrl) {
+        const res = await apiPost({ action: "adminLogin", password: pw });
+        if (!res.ok) { err.textContent = "Invalid admin password."; err.classList.remove("hidden"); return; }
+      } else if (pw !== demoBackend.adminPassword) {
+        err.textContent = "Demo password is admin123."; err.classList.remove("hidden"); return;
+      }
+      adminPasswordSession = pw;
+      isAdminLoggedIn = true;
+      closeModal("modal-admin-auth");
+      enterAdmin();
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      adminPasswordSession = "";
+      navigateHome();
+    }
+
+    function enterAdmin() {
+      switchView("view-admin");
+      setAdminTab("tests");
+      document.getElementById("set-channel-name").value = catalogState.settings.channelName || "";
+      document.getElementById("set-tagline").value = catalogState.settings.tagline || "";
+      document.getElementById("set-intro").value = catalogState.settings.intro || "";
+      document.getElementById("set-whatsapp").value = catalogState.settings.whatsappUrl || "";
+      document.getElementById("set-email").value = catalogState.settings.email || "";
+      document.getElementById("set-api-url").value = apiUrl;
+      renderAdminLists();
+    }
+
+    function setAdminTab(tab) {
+      ["tests","series","settings"].forEach(t => {
+        document.getElementById(`admin-tab-${t}`).className = t === tab
+          ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-700 text-white"
+          : "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70";
+        document.getElementById(`admin-panel-${t}`).classList.toggle("hidden", t !== tab);
+      });
+    }
+
+    function renderAdminLists() {
+      document.getElementById("admin-series-list").innerHTML = catalogState.series.map(s => `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
+          <div class="flex justify-between"><span class="text-xs font-bold text-teal-700">${s.isLocked ? "Locked" : "Open"}</span></div>
+          <h4 class="font-extrabold text-slate-900">${escapeHTML(s.title)}</h4>
+          <p class="text-xs text-slate-500">${escapeHTML(s.description)}</p>
+          <div class="flex gap-2 pt-2 border-t border-slate-100">
+            <button onclick="openSeriesModal('${s.id}')" class="flex-1 py-2 rounded-xl bg-slate-100 text-xs font-bold">Edit</button>
+            <button onclick="deleteSeries('${s.id}')" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("admin-tests-list").innerHTML = catalogState.tests.map(t => `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
+          <div class="flex justify-between text-xs font-bold">
+            <span class="${t.isLocked ? "text-amber-700" : "text-emerald-700"}">${t.isLocked ? "Locked" : "Free"}</span>
+            <span class="text-slate-500">${t.questionCount} Qs • ${t.durationMin}m</span>
+          </div>
+          <h4 class="font-extrabold text-slate-900">${escapeHTML(t.title)}</h4>
+          <div class="flex gap-2 pt-2 border-t border-slate-100">
+            <button onclick="openQM('${t.id}')" class="flex-1 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold">Questions</button>
+            <button onclick="openTestModal('${t.id}')" class="px-3 py-2 rounded-xl bg-slate-100 text-xs font-bold">Edit</button>
+            <button onclick="deleteTest('${t.id}')" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openSeriesModal(id = "") {
+      const s = catalogState.series.find(x => x.id === id);
+      document.getElementById("edit-series-id").value = s ? s.id : "";
+      document.getElementById("edit-series-title").value = s ? s.title : "";
+      document.getElementById("edit-series-desc").value = s ? s.description : "";
+      document.getElementById("edit-series-locked").checked = s ? s.isLocked : true;
+      document.getElementById("edit-series-code").value = "";
+      openModal("modal-series-editor");
+    }
+
+    async function saveSeriesSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById("edit-series-id").value || `ser-${Date.now()}`;
+      const series = {
+        id,
+        title: document.getElementById("edit-series-title").value.trim(),
+        description: document.getElementById("edit-series-desc").value.trim(),
+        isLocked: document.getElementById("edit-series-locked").checked,
+        accessCode: document.getElementById("edit-series-code").value.trim().toUpperCase()
+      };
+      if (apiUrl) {
+        await apiPost({ action: "saveSeries", password: adminPasswordSession, series });
+        await refreshCatalog();
+      } else {
+        const idx = demoBackend.series.findIndex(x => x.id === id);
+        if (idx >= 0) {
+          if (!series.accessCode) series.accessCode = demoBackend.series[idx].accessCode;
+          demoBackend.series[idx] = series;
+        } else demoBackend.series.push(series);
+        await refreshCatalog();
+      }
+      closeModal("modal-series-editor");
+      renderAdminLists();
+      showToast("Series saved!");
+    }
+
+    async function deleteSeries(id) {
+      if (apiUrl) await apiPost({ action: "deleteSeries", password: adminPasswordSession, id });
+      else demoBackend.series = demoBackend.series.filter(x => x.id !== id);
+      await refreshCatalog(); renderAdminLists();
+    }
+
+    function openTestModal(id = "") {
+      const t = catalogState.tests.find(x => x.id === id);
+      const sel = document.getElementById("edit-test-series");
+      sel.innerHTML = `<option value="">Individual Test</option>` + catalogState.series.map(s => `<option value="${s.id}">${escapeHTML(s.title)}</option>`).join("");
+      document.getElementById("edit-test-id").value = t ? t.id : "";
+      document.getElementById("edit-test-title").value = t ? t.title : "";
+      document.getElementById("edit-test-desc").value = t ? t.description : "";
+      document.getElementById("edit-test-series").value = t ? (t.seriesId || "") : "";
+      document.getElementById("edit-test-duration").value = t ? t.durationMin : 15;
+      document.getElementById("edit-test-marks").value = t ? t.marksPerQ : 4;
+      document.getElementById("edit-test-neg").value = t ? t.negativeMarking : 1;
+      document.getElementById("edit-test-locked").checked = t ? t.isLocked : true;
+      document.getElementById("edit-test-code").value = "";
+      toggleTestCodeField();
+      openModal("modal-test-editor");
+    }
+
+    function toggleTestCodeField() {
+      document.getElementById("edit-test-code-wrap").classList.toggle("hidden", !document.getElementById("edit-test-locked").checked);
+    }
+
+    async function saveTestSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById("edit-test-id").value || `tst-${Date.now()}`;
+      const test = {
+        id,
+        seriesId: document.getElementById("edit-test-series").value,
+        title: document.getElementById("edit-test-title").value.trim(),
+        description: document.getElementById("edit-test-desc").value.trim(),
+        durationMin: Number(document.getElementById("edit-test-duration").value || 15),
+        marksPerQ: Number(document.getElementById("edit-test-marks").value || 4),
+        negativeMarking: Number(document.getElementById("edit-test-neg").value || 0),
+        isLocked: document.getElementById("edit-test-locked").checked,
+        accessCode: document.getElementById("edit-test-code").value.trim().toUpperCase()
+      };
+      if (apiUrl) {
+        await apiPost({ action: "saveTest", password: adminPasswordSession, test });
+        await refreshCatalog();
+      } else {
+        const idx = demoBackend.tests.findIndex(x => x.id === id);
+        if (idx >= 0) {
+          if (!test.accessCode) test.accessCode = demoBackend.tests[idx].accessCode;
+          demoBackend.tests[idx] = test;
+        } else { demoBackend.tests.push(test); demoBackend.questions[id] = []; }
+        await refreshCatalog();
+      }
+      closeModal("modal-test-editor");
+      renderAdminLists();
+      showToast("Test saved!");
+    }
+
+    async function deleteTest(id) {
+      if (apiUrl) await apiPost({ action: "deleteTest", password: adminPasswordSession, id });
+      else { demoBackend.tests = demoBackend.tests.filter(x => x.id !== id); delete demoBackend.questions[id]; }
+      await refreshCatalog(); renderAdminLists();
+    }
+
+    async function openQM(testId) {
+      activeQMTestId = testId;
+      const t = catalogState.tests.find(x => x.id === testId);
+      document.getElementById("qm-title").textContent = `Questions — ${t?.title || ""}`;
+      resetQuestionForm();
+      openModal("modal-question-manager");
+      if (apiUrl) {
+        const res = await apiPost({ action: "adminGetQuestions", password: adminPasswordSession, testId });
+        activeQMQuestions = res.questions || [];
+      } else {
+        activeQMQuestions = [...(demoBackend.questions[testId] || [])];
+      }
+      renderQMList();
+    }
+
+    function toggleQMTypeUI() {
+      const isNat = document.getElementById("edit-q-type").value === "NAT";
+      document.getElementById("qm-options-box").classList.toggle("hidden", isNat);
+      document.getElementById("qm-nat-box").classList.toggle("hidden", !isNat);
+    }
+
+    function enforceMCQ(idx) {
+      if (document.getElementById("edit-q-type").value === "MCQ") {
+        for (let i = 0; i < 4; i++) if (i !== idx) document.getElementById(`qm-c-${i}`).checked = false;
+      }
+    }
+
+    function resetQuestionForm() {
+      document.getElementById("edit-q-id").value = "";
+      document.getElementById("edit-q-type").value = "MCQ";
+      document.getElementById("edit-q-marks").value = 4;
+      document.getElementById("edit-q-neg").value = 1;
+      document.getElementById("edit-q-text").value = "";
+      document.getElementById("edit-q-exp").value = "";
+      document.getElementById("qm-nat-min").value = "";
+      document.getElementById("qm-nat-max").value = "";
+      for (let i = 0; i < 4; i++) { document.getElementById(`qm-o-${i}`).value = ""; document.getElementById(`qm-c-${i}`).checked = false; }
+      toggleQMTypeUI();
+    }
+
+    function editQM(qId) {
+      const q = activeQMQuestions.find(x => x.id === qId);
+      if (!q) return;
+      document.getElementById("edit-q-id").value = q.id;
+      document.getElementById("edit-q-type").value = q.type;
+      document.getElementById("edit-q-marks").value = q.marks;
+      document.getElementById("edit-q-neg").value = q.negative;
+      document.getElementById("edit-q-text").value = q.text;
+      document.getElementById("edit-q-exp").value = q.explanation || "";
+      toggleQMTypeUI();
+      if (q.type === "NAT") {
+        document.getElementById("qm-nat-min").value = q.natMin ?? "";
+        document.getElementById("qm-nat-max").value = q.natMax ?? "";
+      } else {
+        for (let i = 0; i < 4; i++) {
+          document.getElementById(`qm-o-${i}`).value = (q.options || [])[i] || "";
+          document.getElementById(`qm-c-${i}`).checked = (q.correctIndices || []).includes(i);
+        }
+      }
+    }
+
+    async function saveQuestionSubmit(e) {
+      e.preventDefault();
+      const type = document.getElementById("edit-q-type").value;
+      const options = [], correctIndices = [];
+      if (type !== "NAT") {
+        for (let i = 0; i < 4; i++) {
+          options.push(document.getElementById(`qm-o-${i}`).value.trim());
+          if (document.getElementById(`qm-c-${i}`).checked) correctIndices.push(i);
+        }
+        if (!correctIndices.length) { showToast("Select at least one correct option.", "error"); return; }
+      }
+      const q = {
+        id: document.getElementById("edit-q-id").value || `q-${Date.now()}`,
+        testId: activeQMTestId,
+        type,
+        marks: Number(document.getElementById("edit-q-marks").value || 4),
+        negative: Number(document.getElementById("edit-q-neg").value || 0),
+        text: document.getElementById("edit-q-text").value.trim(),
+        options,
+        correctIndices,
+        natMin: type === "NAT" ? Number(document.getElementById("qm-nat-min").value) : null,
+        natMax: type === "NAT" ? Number(document.getElementById("qm-nat-max").value) : null,
+        explanation: document.getElementById("edit-q-exp").value.trim()
+      };
+      if (apiUrl) {
+        await apiPost({ action: "saveQuestion", password: adminPasswordSession, question: q });
+        const res = await apiPost({ action: "adminGetQuestions", password: adminPasswordSession, testId: activeQMTestId });
+        activeQMQuestions = res.questions || [];
+        await refreshCatalog();
+      } else {
+        const list = demoBackend.questions[activeQMTestId] || [];
+        const idx = list.findIndex(x => x.id === q.id);
+        if (idx >= 0) list[idx] = q; else list.push(q);
+        demoBackend.questions[activeQMTestId] = list;
+        activeQMQuestions = [...list];
+        await refreshCatalog();
+      }
+      resetQuestionForm();
+      renderQMList();
+      renderAdminLists();
+      showToast("Question saved!");
+    }
+
+    async function deleteQM(qId) {
+      if (apiUrl) {
+        await apiPost({ action: "deleteQuestion", password: adminPasswordSession, id: qId });
+        activeQMQuestions = activeQMQuestions.filter(x => x.id !== qId);
+        await refreshCatalog();
+      } else {
+        demoBackend.questions[activeQMTestId] = (demoBackend.questions[activeQMTestId] || []).filter(x => x.id !== qId);
+        activeQMQuestions = [...demoBackend.questions[activeQMTestId]];
+        await refreshCatalog();
+      }
+      renderQMList(); renderAdminLists();
+    }
+
+    function renderQMList() {
+      document.getElementById("qm-list").innerHTML = activeQMQuestions.map((q, i) => `
+        <div class="p-3 rounded-2xl bg-white border border-slate-200 space-y-1.5">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold text-slate-900">Q${i+1} • ${q.type}</span>
+            <div class="flex gap-1.5">
+              <button onclick="editQM('${q.id}')" class="px-2 py-1 rounded bg-slate-100 text-[11px] font-bold">Edit</button>
+              <button onclick="deleteQM('${q.id}')" class="px-2 py-1 rounded bg-rose-50 text-rose-700 text-[11px] font-bold"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+          <p class="text-xs text-slate-700 line-clamp-2">${escapeHTML(q.text)}</p>
+        </div>
+      `).join("") || `<div class="text-xs text-slate-500 text-center p-4">No questions yet.</div>`;
+    }
+
+    async function saveBrandingSettings(e) {
+      e.preventDefault();
+      const settings = {
+        channelName: document.getElementById("set-channel-name").value.trim(),
+        tagline: document.getElementById("set-tagline").value.trim(),
+        intro: document.getElementById("set-intro").value.trim(),
+        whatsappUrl: document.getElementById("set-whatsapp").value.trim(),
+        email: document.getElementById("set-email").value.trim()
+      };
+      if (apiUrl) await apiPost({ action: "saveSettings", password: adminPasswordSession, settings });
+      else demoBackend.settings = { ...settings };
+      await refreshCatalog();
+      showToast("Settings saved!");
+    }
+
+    async function saveApiUrlForm(e) {
+      e.preventDefault();
+      apiUrl = document.getElementById("set-api-url").value.trim();
+      localStorage.setItem(API_STORAGE_KEY, apiUrl);
+      await refreshCatalog();
+      showToast("API URL updated!");
+    }
+
+    async function changeAdminPasswordForm(e) {
+      e.preventDefault();
+      const newPassword = document.getElementById("new-admin-password").value;
+      if (apiUrl) await apiPost({ action: "changePassword", password: adminPasswordSession, newPassword });
+      else demoBackend.adminPassword = newPassword;
+      adminPasswordSession = newPassword;
+      document.getElementById("new-admin-password").value = "";
+      showToast("Admin password updated!");
+    }
+
+    function openSetupDrawer() { openModal("modal-setup-drawer"); }
+    function copyCodeGS() {
+      const ta = document.createElement("textarea");
+      ta.value = document.getElementById("code-gs-block").textContent;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("Code.gs copied!");
+    }
+
+    window.addEventListener("DOMContentLoaded", refreshCatalog);
+  </script>
+</body>
+</html>
